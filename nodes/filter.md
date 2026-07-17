@@ -1,6 +1,6 @@
 # Filter — `GDVP_NODE_FILTER` ✅
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)
 
 A **TPT-SVF** — Topology-Preserving Transform State-Variable Filter with Zero-Delay Feedback.
 It is unconditionally stable across the entire Nyquist range, including self-oscillation, and
@@ -28,17 +28,17 @@ offers four response types and a cascaded slope engine from 6 to 24 dB/oct. Sour
 ### Filter envelope parameters (when a dedicated filter envelope is used)
 The canonical map also defines a full filter-envelope set routed via CC: **Attack (CC 75),
 Decay (CC 76), Sustain (CC 77), Release (CC 78)** — `GDVP_PARAM_FILTER_ATTACK_CV` … `_RELEASE_CV`.
-These drive an [Envelope](envelope.md) node wired into the filter's port 1.
+These drive an [Envelope](envelope) node wired into the filter's port 1.
 
 ## Behaviour notes
 
-### Perceptual cutoff curve {#cutoff}
+### Perceptual cutoff curve
 The linear 14-bit cutoff CV is reshaped through an **x³ polynomial** before indexing the
 coefficient LUT (`gdvp_cv_to_filter_index`). Without this, a linear knob spends ~95% of its
 travel in the muffled low end and ~5% in a bright sliver; the cube law redistributes resolution
 so the sweep *sounds* smooth and musical across the whole range.
 
-### Cascaded slope engine {#slope}
+### Cascaded slope engine
 The base SVF is one 12 dB/oct section. To reach steeper slopes the filter cascades a second
 section: its first integrators (`s1`,`s2`) live inside the 28-byte node, and the **second
 section's** state (`s3`,`s4`) spills into a voice-indexed static bank keyed by
@@ -57,18 +57,18 @@ per-sample **FM-modulated** coefficient path when cutoff is being modulated at a
 When the filter runs oversampled (128-sample blocks), it does **not** approximate by halving the
 coefficient. Instead `gdvp_lut_resolve_g_ptr(frames)` selects the mathematically exact
 `g = tan(π·fc/fs)` LUT for the active rate (64 or 128). This is the "Oversampling Accuracy
-Correction" (OSAC) referenced throughout the codebase. See [Glossary: OSAC](../reference/glossary.md#osac).
+Correction" (OSAC) referenced throughout the codebase. See [Glossary: OSAC](glossary#osac).
 
 ### Bifurcated cutoff/resonance
 Patch/UI cutoff and resonance write the **base** fields (`base_cutoff_q16`,
 `base_resonance_q16`); MIDI/LFO modulation writes separate **bipolar offset** fields
 (`mod_cutoff_q16`, `mod_resonance_q16`, centred at `8192`). The DSP merges both at audio rate, so
-live modulation never overwrites the knob position. See [Parameters: bifurcation](../sound/parameters.md#bifurcation).
+live modulation never overwrites the knob position. See [Parameters: bifurcation](parameters#bifurcation).
 
 ## Related
-- Modulate cutoff from an [Envelope](envelope.md) (port 1) or [LFO](lfo.md) for sweeps.
-- The `acid_squelch` / `lfo_filter_sweep` examples are filter-forward patches ([library](../sound/patches.md#library)).
+- Modulate cutoff from an [Envelope](envelope) (port 1) or [LFO](lfo) for sweeps.
+- The `acid_squelch` / `lfo_filter_sweep` examples are filter-forward patches ([library](patches#library)).
 
 ---
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)

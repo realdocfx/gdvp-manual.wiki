@@ -1,6 +1,6 @@
 # Exciter (Entropy Tap) — `GDVP_NODE_EXCITER` ✅
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)
 
 A noise / randomness source — but a clever one. The Exciter **generates nothing of its own**; it
 taps a single shared noise engine, selects a *color*, a per-voice *read offset* (for
@@ -41,13 +41,13 @@ The five colors are spectral tilts of the shared white source: **White** (flat),
 (−3 dB/oct), **Red/Brown** (−6 dB/oct), **Blue** (+3), **Violet** (+6). Pink/red are smoother and
 darker; blue/violet are brighter and hissier.
 
-### Per-voice decorrelation {#decorr}
+### Per-voice decorrelation
 Because all exciters tap one shared noise ring, a chord could otherwise sound mono-coherent (every
 voice identical). The **decorrelation offset** shifts each voice's read point by
 `voice_idx × offset` (clamped to the history window), so each voice reads independent past
 samples. Offset `0` across a chord = one unified mono bed; spread offsets = a diffuse,
 statistically independent field. The voice index is published to the kernel by the executor just
-before dispatch (`gdvp_noise_set_voice_context`), the same pattern the [filter](filter.md#slope)
+before dispatch (`gdvp_noise_set_voice_context`), the same pattern the [filter](filter#slope)
 cascade uses.
 
 ### Tempo-sync & crush
@@ -57,9 +57,9 @@ for lo-fi/digital grit. **Gaussian** sums two draws for softer noise statistics;
 swings the output around zero rather than unipolar.
 
 ## Related
-- Percussion: pair with a fast [Envelope](envelope.md) and [Filter](filter.md) — see
-  `noise_snare`, `metallic_hat`, `vinyl_dust` examples ([library](../sound/patches.md#library)).
+- Percussion: pair with a fast [Envelope](envelope) and [Filter](filter) — see
+  `noise_snare`, `metallic_hat`, `vinyl_dust` examples ([library](patches#library)).
 
 ---
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)

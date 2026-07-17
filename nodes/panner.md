@@ -1,6 +1,6 @@
 # Panner — `GDVP_NODE_PANNER` ✅
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)
 
 Constant-power stereo placement with EMA-smoothed, artifact-free sweeps. Source:
 `gdvp_dsp_panner.c`, payload `gdvp_node_panner_t` in `gdvp_nodes.h`.
@@ -31,9 +31,9 @@ Pan position is smoothed in Q16.16 (`smoothed_pan`) toward the 14-bit target wit
 artifacts.
 
 ## Related
-- Usually the last node in a voice, fed by the [VCA](vca.md).
-- The summed stereo result is what the [Global EFX bus](../sound/effects.md) and master output receive.
+- Usually the last node in a voice, fed by the [VCA](vca).
+- The summed stereo result is what the [Global EFX bus](effects) and master output receive.
 
 ---
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)

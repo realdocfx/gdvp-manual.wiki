@@ -1,6 +1,6 @@
 # Envelope — `GDVP_NODE_ENVELOPE` ✅
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)
 
 A five-stage ADSR with **independent curve shapes per stage**, velocity scaling, legato and
 retrigger behaviour, optional inversion, and a click-free, level-continuous release. Source:
@@ -8,8 +8,8 @@ retrigger behaviour, optional inversion, and a click-free, level-continuous rele
 
 ## Signal & ports
 
-- **Output (port 0):** a control signal, typically wired into a [filter](filter.md) port 1
-  (cutoff envelope) or a [VCA](vca.md) port 1 (amplitude envelope / the "gate").
+- **Output (port 0):** a control signal, typically wired into a [filter](filter) port 1
+  (cutoff envelope) or a [VCA](vca) port 1 (amplitude envelope / the "gate").
 - The envelope is gated by the voice (note-on starts attack, note-off starts release).
 
 ## Stages
@@ -33,7 +33,7 @@ runs from wherever the level currently is, down to zero.
 
 ## Behaviour notes
 
-### Time CV → rate, the x⁶ law {#time}
+### Time CV → rate, the x⁶ law
 The staging pool stores canonical 14-bit **time** CVs, but the DSP needs a phase **increment**.
 The conversion (`gdvp_cv_to_env_rate`) inverts the CV (so `0` = fastest, `16383` = slowest) and
 applies an **x⁶ polynomial expansion**. The high exponent gives you fine control over short times
@@ -45,7 +45,7 @@ Each of attack, decay and release independently selects Linear / Log / Exp / Sig
 (`gdvp_lut_get_envelope`). This lets you pair, say, a snappy exponential attack with a gentle
 logarithmic release.
 
-### Click-free, C0-continuous release {#release}
+### Click-free, C0-continuous release
 Release computes a proportional drop from `release_start_level` — the exact amplitude at the
 moment of note-off — down to zero. The first sample of release is therefore *exactly* the level
 the envelope was at, guaranteeing no step discontinuity (C0 continuity) and no click, even if you
@@ -62,16 +62,16 @@ makes rapid re-triggered envelopes feel tight rather than sluggish.
 - **Retrigger (bit1):** restart the envelope on each note.
 - **Invert (bit2):** output negative-going modulation (e.g. for inverse filter sweeps).
 - **Expressive (bit3):** track continuous MPE pressure for per-note dynamics
-  ([Performance: MPE](../concepts/performance.md#mpe-per-note-expression)).
+  ([Performance: MPE](performance#mpe-per-note-expression)).
 
 ### Oversampling
 When the host voice is oversampled, envelope rates are halved with a guard that prevents a
 non-zero rate from rounding to zero (`GDVP_OS_RATE`), so timing is consistent at 1× and 2×.
 
 ## Related
-- Wire to [Filter](filter.md) port 1 for cutoff envelopes; to [VCA](vca.md) port 1 for amplitude.
-- Filter-specific envelope CCs (75–78) are listed on the [Filter page](filter.md).
+- Wire to [Filter](filter) port 1 for cutoff envelopes; to [VCA](vca) port 1 for amplitude.
+- Filter-specific envelope CCs (75–78) are listed on the [Filter page](filter).
 
 ---
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)

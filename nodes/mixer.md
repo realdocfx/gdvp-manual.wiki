@@ -1,9 +1,9 @@
 # Mixer — `GDVP_NODE_MIXER` ✅ (usually auto-injected)
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)
 
 A multi-input summing bus with per-input and master gain. In normal use you **don't place it
-yourself** — the [DAG compiler](../concepts/dag.md#auto-injected-nodes) inserts a mixer automatically
+yourself** — the [DAG compiler](dag#auto-injected-nodes) inserts a mixer automatically
 whenever more than one edge fans into the same input port. You can also place one explicitly in a
 `.gvp` (the example patches do, e.g. `organic_pad_reverb`). Source: `gdvp_dsp_mixer.c`, payload
 `gdvp_node_mixer_t` in `gdvp_nodes.h`.
@@ -29,15 +29,15 @@ whenever more than one edge fans into the same input port. You can also place on
 
 - **Auto-injection.** When you wire three oscillators into one filter input, the compiler places a
   mixer in front of the filter and routes the three sources through it. The patch's
-  *post-compilation* edge list (what the [front panel](../control/gui.md) draws) will show the injected
-  mixer even though you didn't add it. See [DAG §2.3](../concepts/dag.md#auto-injected-nodes).
+  *post-compilation* edge list (what the [front panel](gui) draws) will show the injected
+  mixer even though you didn't add it. See [DAG §2.3](dag#auto-injected-nodes).
 - **Integer-only smoothing.** Master gain is Q16.16 EMA-smoothed (`ema_shift`), so level changes
   don't zipper.
 - **Bounded.** Six inputs maximum, fixed 28-byte state — consistent with the no-allocation rule.
 
 ## Related
-- [DAG: auto-injected nodes](../concepts/dag.md#auto-injected-nodes) explains when and why a mixer appears.
+- [DAG: auto-injected nodes](dag#auto-injected-nodes) explains when and why a mixer appears.
 
 ---
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)

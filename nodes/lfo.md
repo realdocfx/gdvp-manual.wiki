@@ -1,6 +1,6 @@
 # LFO — `GDVP_NODE_LFO` ✅
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)
 
 A **multi-timescale** low-frequency oscillator — a "time synthesis engine" that derives three
 modulation layers (meso, micro, macro) from a single shared phase, with organic chaos drift and
@@ -9,8 +9,8 @@ key-sync. It shares the oscillator's phase machinery but adds depth-layered outp
 
 ## Signal & ports
 
-- **Output (port 0):** a modulation signal, wired into any modulatable input — a [filter](filter.md)
-  port 1 (filter sweep), an [oscillator](oscillator.md) (vibrato / PWM), a [VCA](vca.md) (tremolo).
+- **Output (port 0):** a modulation signal, wired into any modulatable input — a [filter](filter)
+  port 1 (filter sweep), an [oscillator](oscillator) (vibrato / PWM), a [VCA](vca) (tremolo).
 - **Mod input:** an external CV can modulate the LFO **rate** linearly (FM of the LFO).
 
 ## Parameters
@@ -42,24 +42,24 @@ Rate CV is mapped logarithmically through a LUT, so the knob feels even across a
 (sub-Hz drifts up to fast shimmer). `rate_inertia` slews the rate change itself — turn it up and
 rate moves *glide* rather than jump, which is what gives the LFO its "organic" feel.
 
-### Sync {#sync}
+### Sync
 - **Key sync (mode 2):** ✅ works. A HARD_RESET (note-triggered) zeros the phase and snaps the
   smoothed rate, so the LFO restarts in phase on each note — essential for consistent per-note
   vibrato onset.
 - **Transport sync (mode 1):** ⚠️ **not yet active.** The LFO kernel currently receives the
   transport `tick_mask` but casts it to `(void)` (a comment marks this "Phase 2"). So selecting
   transport-sync does not yet lock the LFO to tempo on this build. See
-  [Performance: tempo](../concepts/performance.md#tempo) and [Appendix A](../appendix/engine-status.md).
+  [Performance: tempo](performance#tempo) and [Appendix A](engine-status).
 
 ### Sample & Hold / Noise shapes
 Shapes 4 and 5 use the LFO's own xorshift PRNG (`prng_state`) and a `sh_latch`, giving stepped
 random (S&H) and noise modulation without an external source.
 
 ## Related
-- Vibrato → wire to [Oscillator](oscillator.md) pitch; tremolo → wire to [VCA](vca.md);
-  filter sweep → wire to [Filter](filter.md) port 1.
-- Examples: `lfo_vibrato`, `lfo_tremolo`, `lfo_pwm`, `lfo_filter_sweep` ([library](../sound/patches.md#library)).
+- Vibrato → wire to [Oscillator](oscillator) pitch; tremolo → wire to [VCA](vca);
+  filter sweep → wire to [Filter](filter) port 1.
+- Examples: `lfo_vibrato`, `lfo_tremolo`, `lfo_pwm`, `lfo_filter_sweep` ([library](patches#library)).
 
 ---
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)

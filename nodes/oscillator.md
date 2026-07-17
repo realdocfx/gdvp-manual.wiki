@@ -1,6 +1,6 @@
 # Oscillator — `GDVP_NODE_OSCILLATOR` ✅
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)
 
 The tone generator. A LUT-based oscillator with a 32-bit phase accumulator (for >90 dB SNR),
 six waveforms, linear FM, pulse-width control, per-read detune, and intrinsic pitch glide.
@@ -35,15 +35,15 @@ Source: `gdvp_dsp_oscillator.c`, payload `gdvp_node_osc_t` in `gdvp_nodes.h`.
 
 ## Behaviour notes
 
-### Pitch slewing — glide that is musically correct {#pitch}
+### Pitch slewing — glide that is musically correct
 The oscillator keeps a high-precision `smoothed_pitch_cv` (Q16.16) that chases the
 `target_pitch_cv` via an EMA whose rate is `portamento_shift`. Because the engine slews the
 *linear* pitch CV and pitch→frequency is exponential, the resulting frequency contour is an
 exponential glide with (approximately) constant glide time regardless of interval — the correct
 behaviour for portamento. With `portamento_shift = 0`, or on a HARD_RESET, the pitch snaps
-instantly. This is the mechanism behind MONO/LEGATO [glide](../concepts/performance.md#glide).
+instantly. This is the mechanism behind MONO/LEGATO [glide](performance#glide).
 
-### Detune vs. pitch — calibration separated from intent {#detune}
+### Detune vs. pitch — calibration separated from intent
 GDVP deliberately separates *musical intent* (the note → `target_pitch_cv`) from *hardware
 calibration* (the detune knob → `detune_bias`). Detune is applied **additively after** the
 portamento EMA, every read, with hard saturation to protect the LUT. Range is ±128 CV steps =
@@ -53,17 +53,17 @@ two oscillators can be fanned a few cents apart for analog thickness without aff
 ### Noise waveform
 Waveform `5` uses a dedicated per-oscillator PRNG (`prng_state`) with a sample-and-hold latch
 (`noise_latch`) for phase-synced noise. For richer noise/particle sources (colored noise,
-Poisson dust, sample-and-hold voltages) use the dedicated [Exciter](exciter.md) node.
+Poisson dust, sample-and-hold voltages) use the dedicated [Exciter](exciter) node.
 
 ### Anti-aliasing
 The implemented waveforms use LDF-BLEP-style band-limiting on the discontinuous shapes
 (square/saw/pulse) so high notes don't alias harshly. For very bright patches the oscillator may
-run oversampled, in which case the compiler inserts [up/down-samplers](oversampling.md) around it.
+run oversampled, in which case the compiler inserts [up/down-samplers](oversampling) around it.
 
 ## Related
-- [Performance: glide](../concepts/performance.md#glide) · [Parameters: pitch CV](../sound/parameters.md#pitch)
-- Modulate pitch/PWM from an [LFO](lfo.md) (vibrato/PWM) or [Envelope](envelope.md).
+- [Performance: glide](performance#glide) · [Parameters: pitch CV](parameters#pitch)
+- Modulate pitch/PWM from an [LFO](lfo) (vibrato/PWM) or [Envelope](envelope).
 
 ---
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)

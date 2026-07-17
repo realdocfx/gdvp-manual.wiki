@@ -1,10 +1,10 @@
 # Oversamplers — `GDVP_NODE_UPSAMPLER` / `GDVP_NODE_DOWNSAMPLER` ✅ (auto-injected)
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)
 
 A matched pair of polyphase half-band FIR converters that move signal between the base rate and
 2× oversampled rate without aliasing. **You never place these manually** — the
-[DAG compiler](../concepts/dag.md#auto-injected-nodes) inserts them automatically around any node that runs
+[DAG compiler](dag#auto-injected-nodes) inserts them automatically around any node that runs
 oversampled, so the rate boundary is band-limited rather than naive. Source:
 `gdvp_dsp_oversampling.c`, payloads `gdvp_node_upsampler_t` / `gdvp_node_downsampler_t`.
 
@@ -31,16 +31,16 @@ idempotent.
 
 Oversampling is requested via the node header flag `GDVP_NODE_FLAG_OVERSAMPLED` (which makes that
 node process 128-sample blocks instead of 64). It's used where a nonlinearity would otherwise
-alias — bright/aggressive [filter](filter.md) settings, saturating [VCA](vca.md) drive, FM. When a
+alias — bright/aggressive [filter](filter) settings, saturating [VCA](vca) drive, FM. When a
 node is flagged oversampled but its neighbours are not, the compiler brackets it with an
 upsampler/downsampler pair so the rate change itself doesn't introduce aliasing.
 
-This is also where the [filter's OSAC](filter.md) correction matters: an oversampled filter uses a
+This is also where the [filter's OSAC](filter) correction matters: an oversampled filter uses a
 different, exact coefficient LUT for the 128-sample rate rather than approximating.
 
 ## Related
-- [DAG: auto-injected nodes](../concepts/dag.md#auto-injected-nodes) · [Glossary: OSAC](../reference/glossary.md#osac)
+- [DAG: auto-injected nodes](dag#auto-injected-nodes) · [Glossary: OSAC](glossary#osac)
 
 ---
 
-[← Node Reference](README.md) · [Manual index](../README.md)
+[← Node Reference](README) · [Manual index](README)
